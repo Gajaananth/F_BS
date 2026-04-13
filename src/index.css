@@ -64,3 +64,84 @@ body {
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
 }
+
+/* Mobile Touch Optimizations */
+@media (max-width: 768px) {
+
+    /* Ensure minimum touch target size */
+    button,
+    a,
+    input[type="button"],
+    input[type="submit"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Optimize tap highlighting */
+    * {
+        -webkit-tap-highlight-color: rgba(26, 188, 156, 0.1);
+    }
+
+    /* Remove hover effects on touch devices */
+    .btn-primary:hover {
+        transform: none;
+    }
+
+    .btn-primary:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Custom Scrollbar for Mobile */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+/* Touch-friendly Active States */
+button:active,
+a:active {
+    opacity: 0.8;
+}
+
+/* Prevent text selection on interactive elements */
+button,
+.cursor-pointer {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.mask-image-gradient {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+@keyframes soft-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(0.98);
+        filter: brightness(1.1);
+    }
+}

@@ -2,45 +2,89 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { motion } from 'framer-motion';
+import api from '../services/api';
 
 const TicketPage = () => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [ticket, setTicket] = useState(null);
 
     useEffect(() => {
-        const params = Object.fromEntries(searchParams.entries());
+        const fetchTicket = async () => {
+            const bookingId = searchParams.get('bookingId');
+            if (!bookingId) {
+                setError("No booking ID found.");
+                setLoading(false);
+                return;
+            }
 
-        // Mock ID if missing (in real app, use ID to fetch from backend)
-        const bookingId = params.bookingId || 'BK-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            try {
+                const res = await api.get(`/bookings/${bookingId}`);
+                const b = res.data.booking;
+                const seats = b.BookingSeats || [];
 
-        // Extract seat info string to objects if possible, or string array
-        // (Checkout passes 'rowNumber,rowNumber')
-        const seatStr = params.seats || '';
-        const seats = seatStr.split(',').filter(Boolean);
+                setTicket({
+                    id: b.ticketId,
+                    movie: b.movieTitle || "Movie",
+                    theatre: b.theatreName || "Theatre",
+                    screen: b.screenName || "Screen",
+                    time: b.showTime,
+                    seats: seats.map(s => s.rowLabel + s.seatNumber),
+                    price: b.totalPrice,
+                    date: b.showDate ? new Date(b.showDate).toLocaleDateString() : new Date().toLocaleDateString(),
+                    purchaseTime: new Date(b.createdAt).toLocaleTimeString(),
+                    seatDetails: seats.map(s => ({
+                        id: s.rowLabel + s.seatNumber,
+                        category: s.categoryAtBooking || 'Standard',
+                        price: s.priceAtBooking
+                    }))
+                });
+            } catch (err) {
+                console.error(err);
+                setError("Failed to verify ticket.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
-        setTicket({
-            id: bookingId,
-            movie: params.movie,
-            theatre: params.theatre,
-            screen: params.screen,
-            time: params.time,
-            seats: seats,
-            price: params.price,
-            date: params.date || new Date().toLocaleDateString(),
-            purchaseTime: new Date().toLocaleTimeString(),
-            // Mock dynamic seat categories for display if we only get IDs
-            seatDetails: seats.map(s => ({
-                id: s,
-                category: s.includes('A') || s.includes('B') ? 'VIP' : 'Standard',
-                price: params.price ? (parseFloat(params.price) / seats.length).toFixed(0) : 0
-            }))
-        });
+        fetchTicket();
     }, [searchParams]);
 
-    if (!ticket) return (
+    const handleDownloadPDF = async () => {
+        try {
+            const bookingId = searchParams.get('bookingId');
+            const response = await api.get(`/bookings/ticket/pdf/${bookingId}`, {
+                responseType: 'blob' // Important for binary data
+            });
+
+            // Create a blob URL and trigger download
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Ticket-${ticket.id}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (err) {
+            console.error("Download failed:", err);
+            alert("Failed to download PDF ticket. Please try again.");
+        }
+    };
+
+    if (loading) return (
         <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white">
-            <div className="animate-pulse">Generating Secure Ticket...</div>
+            <div className="animate-pulse">Verifying Secure Ticket...</div>
+        </div>
+    );
+
+    if (error) return (
+        <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white">
+            <div className="text-center">
+                <h2 className="text-2xl font-bold mb-4">{error}</h2>
+                <button onClick={() => navigate('/')} className="text-primary hover:underline">Return Home</button>
+            </div>
         </div>
     );
 
@@ -54,7 +98,7 @@ const TicketPage = () => {
     });
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col items-center justify-center p-6 print:bg-white print:p-0">
+        <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col items-center justify-center p-4 sm:p-6 print:bg-white print:p-0">
 
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -120,7 +164,7 @@ const TicketPage = () => {
 
                         <div className="flex flex-col items-center gap-2">
                             <div className="bg-white p-2 rounded-xl print:rounded-none">
-                                <QRCodeSVG value={qrData} size={140} level="M" />
+                                <QRCodeSVG value={qrData} size={120} className="sm:w-[140px] sm:h-[140px]" level="M" />
                             </div>
                             <p className="text-[9px] text-gray-500 uppercase tracking-widest mt-2 print:text-black">Scan at Entry</p>
                         </div>
@@ -131,9 +175,12 @@ const TicketPage = () => {
                         <p className="text-[10px] text-gray-500">Purchased on {ticket.date} at {ticket.purchaseTime}</p>
                         <div className="flex justify-center gap-4 mt-4">
                             <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2 bg-white text-black rounded-lg text-xs font-bold hover:bg-gray-200 transition-colors">
-                                🖨️ Print Ticket
+                                🖨️ Print
                             </button>
-                            <button onClick={() => navigate('/')} className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-500 transition-colors">
+                            <button onClick={handleDownloadPDF} className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
+                                📄 PDF
+                            </button>
+                            <button onClick={() => navigate('/')} className="flex items-center gap-2 px-4 py-2 border border-white/10 text-white rounded-lg text-xs font-bold hover:bg-white/5 transition-colors">
                                 🏠 Home
                             </button>
                         </div>

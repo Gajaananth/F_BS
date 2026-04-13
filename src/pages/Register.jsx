@@ -4,108 +4,38 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const Register = () => {
-    const { register } = useAuth();
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'CUSTOMER' });
-    const [error, setError] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsLoading(true);
-        setError('');
-
-        // Default role is CUSTOMER. Admin registration is likely restricted or pre-seeded.
-        // However, for testing or if backend allows, we send role.
-        const result = await register(formData);
-
-        if (result.success) {
-            navigate('/login');
-        } else {
-            setError(result.message);
-        }
-        setIsLoading(false);
-    };
-
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 relative overflow-hidden">
+        <div className="min-h-screen flex items-center justify-center bg-white relative overflow-hidden">
             {/* Background Decor */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] bg-purple-300/20 rounded-full blur-[100px]"></div>
-                <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[80px]"></div>
+                <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[100px]"></div>
+                <div className="absolute top-[30%] right-[10%] w-[30%] h-[30%] bg-blue-500/5 rounded-full blur-[80px]"></div>
             </div>
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="glass-panel w-full max-w-md rounded-2xl p-8 z-10 mx-4"
+                className="glass-panel w-full max-w-md rounded-3xl p-10 z-10 mx-4 text-center"
             >
-                <div className="text-center mb-8">
-                    <h2 className="text-3xl font-bold text-gray-800 mb-2">Create Account</h2>
-                    <p className="text-gray-500">Join Pick My Show today</p>
+                <div className="w-20 h-20 bg-primary/10 text-primary rounded-3xl flex items-center justify-center mx-auto mb-6">
+                    <span className="text-4xl">✨</span>
+                </div>
+                <h2 className="text-3xl font-black text-gray-900 mb-4">Create Account</h2>
+
+                <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl mb-8">
+                    <p className="text-gray-600 font-bold leading-relaxed">
+                        This feature is for future use, currently unavailable.
+                    </p>
                 </div>
 
-                {error && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        className="bg-red-50 text-red-500 border border-red-200 p-3 rounded-lg mb-6 text-sm text-center"
-                    >
-                        {error}
-                    </motion.div>
-                )}
+                <div className="space-y-4">
+                    <Link to="/login" className="block w-full py-5 bg-gray-900 text-white rounded-2xl font-black shadow-xl shadow-gray-200 transform transition-all hover:bg-black active:scale-[0.98]">
+                        Return to Login
+                    </Link>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                        <input
-                            type="text"
-                            required
-                            className="w-full px-4 py-3 bg-white/50 border border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                            placeholder="John Doe"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        />
-                    </div>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                        <input
-                            type="email"
-                            required
-                            className="w-full px-4 py-3 bg-white/50 border border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                            placeholder="you@example.com"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        />
-                    </div>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                        <input
-                            type="password"
-                            required
-                            className="w-full px-4 py-3 bg-white/50 border border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-                            placeholder="••••••••"
-                            value={formData.password}
-                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        />
-                    </div>
-
-                    <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="btn-primary w-full py-3.5 rounded-xl font-bold shadow-lg transform transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        {isLoading ? 'Creating Account...' : 'Sign Up'}
-                    </button>
-                </form>
-
-                <div className="mt-8 text-center text-gray-500 text-sm">
-                    Already have an account?{' '}
-                    <Link to="/login" className="text-primary hover:text-primary-hover font-medium transition-colors">
-                        Sign in
+                    <Link to="/" className="block text-gray-400 hover:text-gray-600 text-xs font-bold transition-all">
+                        ← Back to Platform
                     </Link>
                 </div>
             </motion.div>

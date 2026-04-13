@@ -1,28 +1,30 @@
 import React from 'react';
 import UpcomingMovieCard from './UpcomingMovieCard';
 
-const UpcomingMoviesSection = () => {
-    // Mock Data for Upcoming Movies
-    const upcomingMovies = [
-        { id: 101, title: 'Avatar: Fire and Ash', releaseDate: 'Dec 2025', image: 'https://image.tmdb.org/t/p/w500/t6HIqrKwXyO2HXBVNFnsRE10qEu.jpg' },
-        { id: 102, title: 'Superman: Legacy', releaseDate: 'July 2025', image: 'https://image.tmdb.org/t/p/w500/zX254d3XF00a84n1QO78X5gCVSl.jpg' },
-        { id: 103, title: 'The Batman Part II', releaseDate: 'Oct 2026', image: 'https://image.tmdb.org/t/p/w500/c9k4b8V5g5a8a1n3b7c9d9e5f5.jpg' },
-        { id: 104, title: 'Avengers: Secret Wars', releaseDate: 'May 2027', image: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg' }
-    ];
-
+const UpcomingMoviesSection = ({ movies = [] }) => {
     return (
-        <section className="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
-            <div className="flex justify-between items-end mb-10">
+        <section className="py-20 px-6 max-w-7xl mx-auto border-t border-gray-100">
+            <div className="flex justify-between items-end mb-12">
                 <div>
-                    <span className="text-primary font-bold text-sm uppercase tracking-wider">Future Releases</span>
-                    <h2 className="text-3xl font-bold text-gray-900 mt-1">Coming Soon</h2>
+                    <span className="text-primary font-black uppercase tracking-[0.2em] text-sm mb-3 block">Future Releases</span>
+                    <h2 className="text-4xl font-black text-gray-900 leading-tight">Coming Soon</h2>
                 </div>
+                <button className="hidden sm:block text-gray-400 font-bold hover:text-primary transition-colors">See All Expecting →</button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {upcomingMovies.map(movie => (
-                    <UpcomingMovieCard key={movie.id} movie={movie} />
-                ))}
+            {/* Responsive Container: Grid on all sizes */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-8">
+                {movies.length > 0 ? (
+                    movies.map(movie => (
+                        <div key={movie.id} className="min-w-0">
+                            <UpcomingMovieCard movie={movie} />
+                        </div>
+                    ))
+                ) : (
+                    <div className="col-span-full py-20 text-center bg-gray-50 rounded-3xl border border-dashed border-gray-200">
+                        <p className="text-gray-400 font-medium">New blockbusters are on their way. Stay tuned!</p>
+                    </div>
+                )}
             </div>
         </section>
     );

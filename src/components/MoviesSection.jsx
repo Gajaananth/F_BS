@@ -23,7 +23,7 @@ const MoviesSection = ({ movies, onBook }) => {
                 <button className="text-primary font-bold hover:underline">View All Movies →</button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-8">
                 {movies.map(movie => (
                     <MovieCard key={movie.id} movie={movie} onBook={onBook} />
                 ))}

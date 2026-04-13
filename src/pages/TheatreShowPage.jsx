@@ -1,14 +1,39 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useBooking } from '../context/BookingContext';
 import api from '../services/api';
 import Navbar from '../components/Navbar';
-import { motion } from 'framer-motion';
+import Footer from '../components/Footer';
+import AuthModal from '../components/AuthModal';
+import PartnerRequestForm from '../components/PartnerRequestForm';
 
 const TheatreShowPage = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
+    const {
+        setSelectedTheatre,
+        setSelectedMovie,
+        setSelectedDate,
+        setSelectedTime
+    } = useBooking();
     const [theatre, setTheatre] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
+    const [isPartnerFormOpen, setIsPartnerFormOpen] = useState(false);
+    const [authModal, setAuthModal] = useState({ isOpen: false, mode: 'login' });
+
+    // Terms Modal State
+    const handleShowTimeClick = (screenId, show, movieTitle) => {
+        // Use show's date if available, else fallback to today
+        const dateStr = show.date || new Date().toISOString().split('T')[0];
+        const timeStr = typeof show === 'string' ? show : show.time;
+        const showIdParam = show.id ? `&showId=${show.id}` : '';
+
+        setSelectedTheatre(id);
+        setSelectedMovie(movieTitle);
+        setSelectedDate(dateStr);
+        setSelectedTime(timeStr);
+        navigate(`/booking/${screenId}?time=${timeStr}&movie=${encodeURIComponent(movieTitle)}&date=${dateStr}${showIdParam}`);
+    };
 
     useEffect(() => {
         const fetchTheatreDetails = async () => {
@@ -27,12 +52,9 @@ const TheatreShowPage = () => {
 
                 if (found) {
                     setTheatre(found);
-                } else {
-                    setError('Theatre not found');
                 }
             } catch (err) {
                 console.error("Failed to fetch theatre details", err);
-                setError('Failed to load theatre details.');
             } finally {
                 setLoading(false);
             }
@@ -49,7 +71,7 @@ const TheatreShowPage = () => {
         );
     }
 
-    if (error || !theatre) {
+    if (!theatre) {
         return (
             <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center">
                 <Navbar />
@@ -61,13 +83,16 @@ const TheatreShowPage = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <Navbar />
+            <Navbar
+                onPartnerRequest={() => setIsPartnerFormOpen(true)}
+                onAuthRequest={(mode) => setAuthModal({ isOpen: true, mode })}
+            />
 
             {/* Theatre Hero */}
-            <div className="bg-white pt-32 pb-12 border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-6 text-center">
+            <div className="bg-white pt-24 sm:pt-32 pb-12 border-b border-gray-200">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
                     <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">{theatre.name}</h1>
-                    <div className="flex items-center justify-center gap-6 text-gray-500">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-gray-500">
                         <span className="flex items-center gap-2">
                             <span className="bg-primary/10 text-primary p-2 rounded-full">📍</span>
                             {theatre.location}
@@ -80,7 +105,7 @@ const TheatreShowPage = () => {
                 </div>
             </div>
 
-            {/* Showtimes List */}
+            {/* Show Times List */}
             <div className="max-w-7xl mx-auto px-6 py-12">
                 <h2 className="text-2xl font-bold text-gray-800 mb-8">Now Showing</h2>
 
@@ -91,39 +116,65 @@ const TheatreShowPage = () => {
                 ) : (
                     <div className="grid gap-6">
                         {theatre.Screens.map((screen) => (
-                            <motion.div
+                            <div
                                 key={screen.id}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
                                 className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                             >
-                                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                                    <div className="flex-1">
-                                        <h3 className="text-xl font-bold text-gray-900 mb-1">{screen.name}</h3>
-                                        <p className="text-sm text-gray-500">Premium Digital Projection • Dolby Sound</p>
-                                    </div>
+                                <div className="flex-1">
+                                    <h3 className="text-xl font-bold text-gray-900 mb-4">{screen.name}</h3>
 
-                                    <div className="flex flex-wrap gap-3">
-                                        {screen.showTimes && screen.showTimes.length > 0 ? (
-                                            screen.showTimes.map((time, idx) => (
-                                                <Link
-                                                    key={idx}
-                                                    to={`/booking/${screen.id}?time=${time}`}
-                                                    className="px-6 py-3 bg-gray-50 border border-gray-200 text-gray-700 font-bold rounded-xl hover:bg-primary hover:text-white hover:border-primary transition-all text-sm"
-                                                >
-                                                    {time}
-                                                </Link>
-                                            ))
-                                        ) : (
-                                            <span className="text-gray-400 text-sm italic">No shows scheduled</span>
-                                        )}
-                                    </div>
+                                    {screen.showTimes && screen.showTimes.length > 0 ? (
+                                        <div className="space-y-6">
+                                            {/* Group shows by movie */}
+                                            {Object.entries(
+                                                (screen.showTimes || []).reduce((acc, show) => {
+                                                    const movieTitle = typeof show === 'string' ? "Unknown Movie" : (show.Movie?.title || "Unknown Movie");
+                                                    if (!acc[movieTitle]) acc[movieTitle] = [];
+                                                    acc[movieTitle].push(show); // Push full show object (or string)
+                                                    return acc;
+                                                }, {})
+                                            ).map(([movieTitle, showObjects]) => (
+                                                <div key={movieTitle} className="bg-gray-50/50 p-4 rounded-xl border border-gray-100">
+                                                    <h4 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                                        <span className="w-2 h-2 rounded-full bg-primary"></span>
+                                                        {movieTitle}
+                                                    </h4>
+                                                    <div className="flex flex-wrap gap-3">
+                                                        {showObjects.map((show, idx) => (
+                                                            <button
+                                                                key={idx}
+                                                                onClick={() => handleShowTimeClick(screen.id, show, movieTitle)}
+                                                                className="px-6 py-2 bg-white border border-gray-200 text-gray-700 font-bold rounded-xl hover:bg-primary hover:text-white hover:border-primary transition-all text-xs shadow-sm cursor-pointer"
+                                                            >
+                                                                {typeof show === 'string' ? show : show.time}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <span className="text-gray-400 text-sm italic">No shows scheduled for this screen</span>
+                                    )}
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 )}
             </div>
+
+            <Footer />
+
+            <PartnerRequestForm
+                isOpen={isPartnerFormOpen}
+                onClose={() => setIsPartnerFormOpen(false)}
+            />
+
+            <AuthModal
+                isOpen={authModal.isOpen}
+                initialMode={authModal.mode}
+                onClose={() => setAuthModal({ ...authModal, isOpen: false })}
+            />
         </div>
     );
 };

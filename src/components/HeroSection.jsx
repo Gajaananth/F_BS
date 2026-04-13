@@ -1,204 +1,160 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import QuickSearchBar from './QuickSearchBar';
 
-const HeroSection = ({ searchTerm, setSearchTerm, district, setDistrict }) => {
+// Asset Imports
+import scifiPoster from '../assets/hero-posters/scifi.png';
+import cyberpunkPoster from '../assets/hero-posters/cyberpunk.png';
+import fantasyPoster from '../assets/hero-posters/fantasy.png';
+import thrillerPoster from '../assets/hero-posters/thriller.png';
 
-    // Mock Poster Data (Static or passed prop if needed)
-    const posters = Array.from({ length: 12 }).map((_, i) => ({
-        id: i,
-        color: `hsl(${Math.random() * 360}, 70%, 60%)`,
-        title: `Movie ${i + 1}`,
-        yOffset: Math.random() * 20,
-        duration: 3 + Math.random() * 2
-    }));
+const HeroSection = () => {
+    const [isMobile, setIsMobile] = useState(false);
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState(district || '');
+    // Responsive Detection
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
-    const districts = [
-        'Ampara', 'Anuradhapura', 'Badulla', 'Batticaloa', 'Colombo',
-        'Galle', 'Gampaha', 'Hambantota', 'Jaffna', 'Kalutara',
-        'Kandy', 'Kegalle', 'Kilinochchi', 'Kurunegala', 'Mannar',
-        'Matale', 'Matara', 'Moneragala', 'Mullaitivu', 'Nuwara Eliya',
-        'Polonnaruwa', 'Puttalam', 'Ratnapura', 'Trincomalee', 'Vavuniya'
+    const posters = [
+        {
+            src: scifiPoster,
+            initial: { x: -50, y: 50, rotate: -15, opacity: 0 },
+            animate: { x: isMobile ? -140 : -280, y: isMobile ? 60 : 40, rotate: -6, opacity: 0.6 },
+            drift: { y: isMobile ? [60, 75, 60] : [40, 60, 40], rotate: [-6, -4, -6] },
+            duration: 22,
+            zIndex: 1,
+            hideOnMobile: false
+        },
+        {
+            src: cyberpunkPoster,
+            initial: { x: 50, y: 100, rotate: 15, opacity: 0 },
+            animate: { x: isMobile ? 120 : 260, y: isMobile ? -120 : -80, rotate: 4, opacity: 0.5 },
+            drift: { y: isMobile ? [-120, -135, -120] : [-80, -100, -80], rotate: [4, 6, 4] },
+            duration: 28,
+            zIndex: 2,
+            hideOnMobile: false
+        },
+        {
+            src: fantasyPoster,
+            initial: { x: -80, y: -50, rotate: -10, opacity: 0 },
+            animate: { x: isMobile ? -160 : -320, y: isMobile ? -180 : -180, rotate: -3, opacity: 0.4 },
+            drift: { y: [-180, -160, -180], rotate: [-3, -1, -3] },
+            duration: 25,
+            zIndex: 0,
+            hideOnMobile: true
+        },
+        {
+            src: thrillerPoster,
+            initial: { x: 80, y: 30, rotate: 12, opacity: 0 },
+            animate: { x: isMobile ? 180 : 340, y: isMobile ? 120 : 120, rotate: 5, opacity: 0.5 },
+            drift: { y: [120, 140, 120], rotate: [5, 7, 5] },
+            duration: 30,
+            zIndex: 1,
+            hideOnMobile: true
+        }
     ];
 
-    const filteredDistricts = useMemo(() => {
-        if (!searchQuery) return districts;
-        return districts.filter(d =>
-            d.toLowerCase().includes(searchQuery.toLowerCase())
-        ).sort((a, b) => {
-            const aStarts = a.toLowerCase().startsWith(searchQuery.toLowerCase());
-            const bStarts = b.toLowerCase().startsWith(searchQuery.toLowerCase());
-            if (aStarts && !bStarts) return -1;
-            if (!aStarts && bStarts) return 1;
-            return a.localeCompare(b);
-        });
-    }, [searchQuery, districts]);
-
     return (
-        <div className="relative w-full min-h-[600px] flex items-center justify-center overflow-hidden px-6 pt-32 pb-12">
+        <section className="relative w-full min-h-[700px] md:min-h-[850px] bg-[#020617] flex flex-col items-center justify-center pt-24 md:pt-32 pb-16 md:pb-24 overflow-hidden">
 
-            <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
+            {/* Base Cinematic Background */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020617]/40 to-[#020617] z-0"></div>
 
-                {/* Left Column: Search & Action */}
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="space-y-8"
-                >
-                    <h1 className="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight">
-                        Find Your <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-500">
-                            Perfect Seat
-                        </span>
-                    </h1>
-                    <p className="text-lg text-gray-500 max-w-lg">
-                        Discover top-rated movies and exclusive screenings near you. Book tickets effortlessly.
-                    </p>
-
-                    <div className="glass-panel p-4 rounded-3xl shadow-2xl max-w-xl">
-                        <div className="flex flex-col gap-4">
-                            <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-                                <input
-                                    type="text"
-                                    placeholder="Search Movies or Theaters"
-                                    className="w-full pl-12 pr-4 py-4 bg-white/50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-gray-700 font-medium transition-all"
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="flex gap-4">
-                                <div className="relative flex-1 group">
-                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 z-10 transition-colors group-focus-within:text-primary">📍</span>
-                                    <div className="relative">
-                                        <input
-                                            type="text"
-                                            placeholder="Select District"
-                                            className="w-full pl-12 pr-10 py-4 bg-white/50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-gray-700 font-medium transition-all"
-                                            value={searchQuery}
-                                            onChange={(e) => {
-                                                setSearchQuery(e.target.value);
-                                                setIsOpen(true);
-                                                if (!e.target.value) setDistrict('');
-                                            }}
-                                            onFocus={() => setIsOpen(true)}
-                                        />
-                                        {district && (
-                                            <button
-                                                onClick={() => { setDistrict(''); setSearchQuery(''); }}
-                                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 p-1"
-                                            >
-                                                ✕
-                                            </button>
-                                        )}
-                                    </div>
-
-                                    <AnimatePresence>
-                                        {isOpen && (
-                                            <>
-                                                {/* Hidden Backdrop for closing */}
-                                                <div
-                                                    className="fixed inset-0 z-20"
-                                                    onClick={() => setIsOpen(false)}
-                                                />
-
-                                                <motion.div
-                                                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                                    className="absolute top-full left-0 right-0 mt-2 bg-white/90 backdrop-blur-xl border border-white/50 rounded-2xl shadow-2xl z-30 overflow-hidden max-h-[300px] flex flex-col"
-                                                >
-                                                    <div className="overflow-y-auto custom-scrollbar p-2">
-                                                        {filteredDistricts.length > 0 ? (
-                                                            filteredDistricts.map(d => (
-                                                                <button
-                                                                    key={d}
-                                                                    onClick={() => {
-                                                                        setDistrict(d);
-                                                                        setSearchQuery(d);
-                                                                        setIsOpen(false);
-                                                                    }}
-                                                                    className={`w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between group/item ${district === d
-                                                                        ? 'bg-primary text-white shadow-lg shadow-primary/20'
-                                                                        : 'hover:bg-primary/5 text-gray-700 hover:text-primary'
-                                                                        }`}
-                                                                >
-                                                                    <span className="font-medium">{d}</span>
-                                                                    {district === d && (
-                                                                        <motion.span
-                                                                            initial={{ scale: 0 }}
-                                                                            animate={{ scale: 1 }}
-                                                                            className="text-white"
-                                                                        >
-                                                                            ✓
-                                                                        </motion.span>
-                                                                    )}
-                                                                </button>
-                                                            ))
-                                                        ) : (
-                                                            <div className="py-8 text-center">
-                                                                <span className="text-3xl block mb-2">🏝️</span>
-                                                                <p className="text-gray-400 text-sm">No district found</p>
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </motion.div>
-                                            </>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                                <button className="btn-primary px-8 py-4 rounded-xl font-bold flex items-center justify-center shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all">
-                                    Search
-                                </button>
-                            </div>
-                        </div>
-                        {/* Interactive hint if typing */}
-                        {searchTerm && (
-                            <p className="text-xs text-gray-500 mt-2 ml-2">Searching for "{searchTerm}"...</p>
-                        )}
-                    </div>
-                </motion.div>
-
-
-                {/* Right Column: Animated Poster Wall */}
-                <div className="relative h-[500px] w-full hidden lg:block mask-image-gradient">
-                    {/* Gradient Overlays to fade edges */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white z-20 pointer-events-none"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent z-20 pointer-events-none"></div>
-
-                    <div className="grid grid-cols-3 gap-4 transform rotate-6 scale-110 opacity-80 hover:opacity-100 transition-opacity duration-500">
-                        {posters.map((poster) => (
+            {/* Floating Poster Stack */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden h-[120%] -top-[10%]">
+                <AnimatePresence>
+                    {posters.map((poster, index) => (
+                        (!isMobile || !poster.hideOnMobile) && (
                             <motion.div
-                                key={poster.id}
-                                animate={{ y: [0, -20, 0] }}
-                                transition={{
-                                    repeat: Infinity,
-                                    duration: poster.duration,
-                                    ease: "easeInOut",
-                                    delay: Math.random()
+                                key={index}
+                                initial={poster.initial}
+                                animate={{
+                                    ...poster.animate,
+                                    ...poster.drift
                                 }}
-                                className="rounded-xl overflow-hidden shadow-lg h-60 relative group"
-                                style={{ backgroundColor: poster.color }}
+                                transition={{
+                                    x: { duration: 1.2, ease: "easeOut", delay: index * 0.15 },
+                                    y: { duration: poster.duration, repeat: Infinity, ease: "easeInOut" },
+                                    rotate: { duration: poster.duration * 0.8, repeat: Infinity, ease: "easeInOut" },
+                                    opacity: { duration: 1.5, delay: index * 0.15 }
+                                }}
+                                className="absolute w-[180px] md:w-[320px] aspect-[2/3] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5"
+                                style={{
+                                    zIndex: poster.zIndex,
+                                    filter: isMobile ? 'blur(1.5px) contrast(1.1) brightness(0.7)' : 'blur(1px) contrast(1.1) brightness(0.8)',
+                                    backgroundImage: 'linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2))'
+                                }}
                             >
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/0 transition-colors">
-                                    <span className="text-white font-bold opacity-50 group-hover:opacity-100 text-2xl">🎬</span>
-                                </div>
-                                <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/50 to-transparent">
-                                    <p className="text-white text-xs font-bold text-center">{poster.title}</p>
-                                </div>
+                                <img
+                                    src={poster.src}
+                                    alt="Cinema Theme"
+                                    className="w-full h-full object-cover"
+                                />
                             </motion.div>
-                        ))}
-                    </div>
-                </div>
+                        )
+                    ))}
+                </AnimatePresence>
             </div>
 
-            {/* Background Blob */}
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-b from-green-50 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none z-0"></div>
-        </div>
+            {/* Glassmorphism Overlay */}
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[450px] md:h-[600px] z-10 pointer-events-none">
+                <div className="absolute inset-0 bg-[#020617]/40 backdrop-blur-[6px] md:backdrop-blur-[7px] border-y border-white/5 opacity-90 md:opacity-80"></div>
+            </div>
+
+            {/* Hero Content */}
+            <div className="relative z-20 w-full max-w-7xl mx-auto px-4 md:px-6 flex flex-col items-center text-center">
+
+                <motion.div
+                    initial={{ opacity: 0, y: isMobile ? 20 : 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="space-y-6 md:space-y-8"
+                >
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-2 md:mb-4 group cursor-default">
+                        <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse"></span>
+                        <span className="text-[10px] md:text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Premium Cinema Booking</span>
+                    </div>
+
+                    <h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-[100px] font-black text-white leading-[1.1] md:leading-[0.9] tracking-tighter">
+                        Book Your <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-teal-400 drop-shadow-[0_10px_30px_rgba(5,150,105,0.3)]">
+                            Perfect Moment
+                        </span>
+                    </h1>
+
+                    <p className="text-base md:text-2xl text-gray-400 max-w-2xl mx-auto leading-relaxed font-semibold px-4">
+                        Experience magic in ultra-high definition. <br className="hidden md:block" />
+                        Find the best seats in premium theaters.
+                    </p>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+                    className="w-full max-w-4xl mt-10 md:mt-16"
+                >
+                    <div className="relative p-1.5 md:p-2 rounded-[28px] md:rounded-[32px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
+                        <QuickSearchBar />
+                    </div>
+
+                    <div className="mt-6 md:mt-8 flex flex-wrap justify-center gap-4 md:gap-16 opacity-30 px-4">
+                        {['4K UHD', 'Dolby Atmos', 'VIP Lounges', 'Instant Booking'].map((feat) => (
+                            <span key={feat} className="text-[9px] md:text-xs font-black text-white uppercase tracking-widest">{feat}</span>
+                        ))}
+                    </div>
+                </motion.div>
+            </div>
+
+            {/* Decorative Edge Glow */}
+            <div className="absolute top-0 left-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-primary/20 rounded-full blur-[100px] md:blur-[160px] -translate-y-1/2 pointer-events-none opacity-40"></div>
+            <div className="absolute bottom-0 right-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-teal-500/10 rounded-full blur-[100px] md:blur-[160px] translate-y-1/2 pointer-events-none opacity-30"></div>
+
+        </section>
     );
 };
 

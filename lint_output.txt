@@ -1,0 +1,530 @@
+﻿
+> pick-my-show-frontend@0.0.0 lint
+> eslint .
+
+
+D:\pick-my-show\pick-my-show-frontend\src\components\AboutUs.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\AddShowWizard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\AuthModal.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u               no-unused-vars
+   9:13  error  'login' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+   9:20  error  'register' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u    no-unused-vars
+  10:11  error  'navigate' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u    no-unused-vars
+  16:12  error  'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  16:21  error  'setLoading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\DashboardLayout.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\DestructiveActionModal.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-unused-vars
+  57:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  55 |                 console.error("Audio error", e);
+  56 |             }
+> 57 |             setPassword('');
+     |             ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  58 |         }
+  59 |     }, [isOpen]);
+  60 |  react-hooks/set-state-in-effect
+
+D:\pick-my-show\pick-my-show-frontend\src\components\HeroSection.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u        no-unused-vars
+  2:18  error  'useScroll' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  2:29  error  'useTransform' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\Navbar.jsx
+   4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+  12:12  error  'scrolled' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+  26:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  24 |     // Close mobile menu on route change
+  25 |     useEffect(() => {
+> 26 |         setMobileMenuOpen(false);
+     |         ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |     }, [location.pathname]);
+  28 |
+  29 |     const navLinks = [  react-hooks/set-state-in-effect
+  36:11  error  'authLinks' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\PartnerRequestForm.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+  4:10  error  'getImageUrl' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\QuickSearchBar.jsx
+   5:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u            no-unused-vars
+  31:12  error  'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\SeatMapEditor.jsx
+    9:12  error    'currentScreen' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                               no-unused-vars
+    9:27  error    'setCurrentScreen' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                            no-unused-vars
+  117:8   warning  React Hook useEffect has missing dependencies: 'screen.seatMap' and 'sections.length'. Either include them or remove the dependency array   react-hooks/exhaustive-deps
+  124:8   warning  React Hook useEffect has a missing dependency: 'autoFillConfig.defaultCategoryId'. Either include it or remove the dependency array         react-hooks/exhaustive-deps
+  154:8   warning  React Hook useEffect has a missing dependency: 'autoFillConfig'. Either include it or remove the dependency array                           react-hooks/exhaustive-deps
+  261:8   warning  React Hook useCallback has missing dependencies: 'plannedCapacity' and 'pushToHistory'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  271:11  error    'selectSection' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                               no-unused-vars
+  284:11  error    'selectByCategory' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                            no-unused-vars
+  367:11  error    'updateSelectedSeat' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                          no-unused-vars
+  378:11  error    'deleteSelectedSeat' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                          no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\TermsModal.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+  10:21  error  'µÿ╛τñ║Height' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        no-unused-vars
+  21:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  19 |     useEffect(() => {
+  20 |         if (isOpen) {
+> 21 |             setHasScrolledToBottom(false);
+     |             ^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  22 |             // Check if content is already small enough to not scroll
+  23 |             setTimeout(() => {
+  24 |                 if (scrollRef.current) {  react-hooks/set-state-in-effect
+
+D:\pick-my-show\pick-my-show-frontend\src\components\TheatreCard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\UpcomingMovieCard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                 no-unused-vars
+  7:12  error  'notified' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+  9:11  error  'handleNotify' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\admin\PartnerApprovalModal.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                   no-unused-vars
+  8:12  error  'step' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u            no-unused-vars
+  8:18  error  'setStep' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u         no-unused-vars
+  9:25  error  'setTheatreData' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\dashboard\CheckInConsole.jsx
+   27:17   error  Error: Cannot access variable before it is declared
+
+`verifyTicket` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  25 |                 // I can't call handleCheckIn easily unless it's extracted or I simulate submit.
+  26 |                 // I'll trigger the API call directly here or use a separate effect.
+> 27 |                 verifyTicket(decodedText);
+     |                 ^^^^^^^^^^^^ `verifyTicket` accessed before it is declared
+  28 |             };
+  29 |
+  30 |             scanner.render(onScanSuccess, (err) => { /* ignore errors */ });
+
+  40 |     }, []);
+  41 |
+> 42 |     const verifyTicket = async (id) => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 43 |         setStatus('loading');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 44 |         setResult(null);
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 54 |     }
+     | ^^^^^^ `verifyTicket` is declared here
+  55 |
+  56 |     // Wrap existing handleCheckIn to use verifyTicket
+  57 |     const onFormSubmit = (e) => {  react-hooks/immutability
+   30:44   error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-unused-vars
+   43:9    error  'setStatus' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   44:9    error  'setResult' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   46:31   error  'api' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-undef
+   47:13   error  'setStatus' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   48:13   error  'setResult' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   49:130  error  'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        no-unused-vars
+   51:13   error  'setStatus' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   52:13   error  'setResult' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+   81:89   error  'result' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-undef
+   81:99   error  'result' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-undef
+   82:50   error  'result' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-undef
+   84:41   error  'result' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-undef
+  129:42   error  'setStatus' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+  129:76   error  'setResult' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-undef
+
+D:\pick-my-show\pick-my-show-frontend\src\components\dashboard\ReportsSection.jsx
+   2:10  error    'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                      no-unused-vars
+  82:8   warning  React Hook useEffect has a missing dependency: 'fetchAnalytics'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\components\dashboard\ShowManagement.jsx
+  29:12  error    'loadingMovies' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                         no-unused-vars
+  44:8   warning  React Hook useEffect has a missing dependency: 'setSelectedScreen'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\components\seatmap\CanvasSeatMap.jsx
+   23:5   error  'onMoveSeats' is defined but never used  no-unused-vars
+  137:30  error  'e' is defined but never used            no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\components\seatmap\KonvaSection.jsx
+  13:5   error  'onDragMove' is defined but never used  no-unused-vars
+  40:23  error  'e' is defined but never used           no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\context\AuthContext.jsx
+   7:14  error    Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-refresh/only-export-components
+  61:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  59 |         // Initial load
+  60 |         const currentUser = loadUserForPath();
+> 61 |         setUser(currentUser);
+     |         ^^^^^^^ Avoid calling setState() directly within an effect
+  62 |         setLoading(false);
+  63 |     }, []);
+  64 |                                                   react-hooks/set-state-in-effect
+  63:8   warning  React Hook useEffect has a missing dependency: 'loadUserForPath'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+  67:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  65 |     useEffect(() => {
+  66 |         const currentUser = loadUserForPath();
+> 67 |         setUser(currentUser);
+     |         ^^^^^^^ Avoid calling setState() directly within an effect
+  68 |     }, [location.pathname]);
+  69 |
+  70 |     const login = async (email, password, expectedRole) => {  react-hooks/set-state-in-effect
+  68:8   warning  React Hook useEffect has a missing dependency: 'loadUserForPath'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+  70:43  error    'expectedRole' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\context\BookingContext.jsx
+  15:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  13 |     useEffect(() => {
+  14 |         // When City changes, we MUST clear Theatre because it's city-specific
+> 15 |         setSelectedTheatre('');
+     |         ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  16 |         // We DON'T clear Movie because a user might have picked a movie first then picked a city
+  17 |         setSelectedDate('');
+  18 |         setSelectedTime('');  react-hooks/set-state-in-effect
+  23:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  21 |     useEffect(() => {
+  22 |         // When Theatre changes, clear specific show data
+> 23 |         setSelectedDate('');
+     |         ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  24 |         setSelectedTime('');
+  25 |     }, [selectedTheatre]);
+  26 |                                                                                                                                 react-hooks/set-state-in-effect
+  28:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  26 |
+  27 |     useEffect(() => {
+> 28 |         setSelectedTime('');
+     |         ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  29 |     }, [selectedDate]);
+  30 |
+  31 |     const value = {                                                                                                                                                                                                       react-hooks/set-state-in-effect
+  46:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-refresh/only-export-components
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\AdminLogin.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\BookingPage.jsx
+    1:38  error  'useRef' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                       no-unused-vars
+    6:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                       no-unused-vars
+   22:9   error  'user' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                no-unused-vars
+   23:9   error  'setSelectedCity' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+   24:9   error  'setSelectedTheatre' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+   25:9   error  'setSelectedMovie' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u    no-unused-vars
+   26:9   error  'setSelectedDate' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+   27:9   error  'setSelectedTime' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+   35:25  error  'setHoveredSeat' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+   40:12  error  'isLocking' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u           no-unused-vars
+   40:23  error  'setIsLocking' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u        no-unused-vars
+   43:12  error  'termsAccepted' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+   48:12  error  'contact' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u             no-unused-vars
+   48:21  error  'setContact' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u          no-unused-vars
+   49:12  error  'bookingType' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u         no-unused-vars
+   49:25  error  'setBookingType' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+   50:26  error  'setIsProcessing' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+   51:12  error  'errors' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u              no-unused-vars
+   51:20  error  'setErrors' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u           no-unused-vars
+  247:18  error  'e' is defined but never used                                                                       no-unused-vars
+  549:80  error  'e' is defined but never used                                                                       no-unused-vars
+  602:56  error  'i' is defined but never used                                                                       no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\BoxOffice.jsx
+  12:27  error  'setSelectedSeats' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  16:11  error  'navigate' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u          no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\ChangePassword.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\CheckoutPage.jsx
+    3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                     no-unused-vars
+   42:18  error  'e' is defined but never used                                                                     no-unused-vars
+   75:11  error  'handleRemoveSeat' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+   79:11  error  'validateForm' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+  150:30  error  'err' is defined but never used                                                                   no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\JoinPartner.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+  6:10  error  'getImageUrl' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\Login.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\MovieManagement.jsx
+   7:10  error    'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                   no-unused-vars
+  54:8   warning  React Hook useEffect has a missing dependency: 'fetchMovies'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\PrivacyPolicy.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\Register.jsx
+  1:17  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  2:10  error  'useAuth' is defined but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+  3:16  error  'useNavigate' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\ScreenManagement.jsx
+  15:8  warning  React Hook useEffect has a missing dependency: 'fetchScreens'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\SeatMapBuilder.jsx
+   16:18  error  'setRows' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+   17:18  error  'setCols' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  146:13  error  'navigate' is not defined                                                                no-undef
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\SeatMapList.jsx
+  15:8  warning  React Hook useEffect has a missing dependency: 'fetchVersions'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\ShowManagement.jsx
+   7:12  error  'shows' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+   7:19  error  'setShows' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+  13:9   error  Error: Cannot access variable before it is declared
+
+`fetchInitialData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  11 |
+  12 |     useEffect(() => {
+> 13 |         fetchInitialData();
+     |         ^^^^^^^^^^^^^^^^ `fetchInitialData` accessed before it is declared
+  14 |     }, []);
+  15 |
+  16 |     const fetchInitialData = async () => {
+
+  14 |     }, []);
+  15 |
+> 16 |     const fetchInitialData = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |         try {
+     | ^^^^^^^^^^^^^
+> 18 |             // Check if we are theatre owner (context usually handles this but assuming we are in /theatre-owner/shows)
+     ΓÇª
+     | ^^^^^^^^^^^^^
+> 35 |         }
+     | ^^^^^^^^^^^^^
+> 36 |     };
+     | ^^^^^^^ `fetchInitialData` is declared here
+  37 |
+  38 |     const handleSuccess = () => {
+  39 |         setIsWizardOpen(false);  react-hooks/immutability
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\StaffLogin.jsx
+  24:18  error  'err' is defined but never used  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\StaffScanView.jsx
+  36:26  error    'e' is defined but never used                                                                               no-unused-vars
+  64:30  error    'err' is defined but never used                                                                             no-unused-vars
+  72:8   warning  React Hook useEffect has a missing dependency: 'loading'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\SuperAdminAnalytics.jsx
+  85:13  error  Parsing error: Expected corresponding JSX closing tag for <DashboardLayout>
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\SuperAdminDashboard.jsx
+    5:10  error    'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                 no-unused-vars
+   73:8   warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   78:8   warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  132:18  error    'error' is defined but never used                                                                             no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\SuperAdminLogin.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\TermsOfService.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\TheatreAdminLogin.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\TheatreOwnerDashboard.jsx
+    3:10  error    'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+   40:33  error    'setInitialShowScreenId' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+  140:8   warning  React Hook useEffect has missing dependencies: 'searchParams' and 'setSearchParams'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react-hooks/exhaustive-deps
+  148:17  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  146 |             const found = theatres.find(t => t.id === urlId);
+  147 |             if (found) {
+> 148 |                 setSelectedTheatre(found);
+      |                 ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  149 |                 loadScreens(found);
+  150 |             }
+  151 |         }  react-hooks/set-state-in-effect
+  162:15  error    'handleScreenSwitch' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\TheatreOwnerLogin.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\TicketPage.jsx
+    4:10   error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+   27:17   error  'setTicket' is not defined                                                     no-undef
+   65:53   error  'ticket' is not defined                                                        no-undef
+   91:13   error  'ticket' is not defined                                                        no-undef
+   92:16   error  'ticket' is not defined                                                        no-undef
+   93:18   error  'ticket' is not defined                                                        no-undef
+   94:17   error  'ticket' is not defined                                                        no-undef
+   95:16   error  'ticket' is not defined                                                        no-undef
+  116:102  error  'ticket' is not defined                                                        no-undef
+  117:72   error  'ticket' is not defined                                                        no-undef
+  123:113  error  'ticket' is not defined                                                        no-undef
+  125:43   error  'ticket' is not defined                                                        no-undef
+  127:42   error  'ticket' is not defined                                                        no-undef
+  136:42   error  'ticket' is not defined                                                        no-undef
+  149:101  error  'ticket' is not defined                                                        no-undef
+  155:107  error  'ticket' is not defined                                                        no-undef
+  160:101  error  'ticket' is not defined                                                        no-undef
+  174:80   error  'ticket' is not defined                                                        no-undef
+  174:97   error  'ticket' is not defined                                                        no-undef
+  190:86   error  'ticket' is not defined                                                        no-undef
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\admin\AdminCinemas.jsx
+    2:10   error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+   14:12   error  'error' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+   17:9    error  Error: Cannot access variable before it is declared
+
+`fetchTheatres` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  15 |
+  16 |     useEffect(() => {
+> 17 |         fetchTheatres();
+     |         ^^^^^^^^^^^^^ `fetchTheatres` accessed before it is declared
+  18 |     }, []);
+  19 |
+  20 |     const fetchTheatres = async () => {
+
+  18 |     }, []);
+  19 |
+> 20 |     const fetchTheatres = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |         try {
+     | ^^^^^^^^^^^^^
+> 22 |             console.log("Fetching theatres...");
+     ΓÇª
+     | ^^^^^^^^^^^^^
+> 31 |         }
+     | ^^^^^^^^^^^^^
+> 32 |     };
+     | ^^^^^^^ `fetchTheatres` is declared here
+  33 |
+  34 |     const handleEditClick = (theatre) => {
+  35 |         setSelectedTheatre(theatre);  react-hooks/immutability
+  414:132  error  'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  414:152  error  'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  414:155  error  Empty block statement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-empty
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\admin\AdminPartnerRequests.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+  18:9   error  Error: Cannot access variable before it is declared
+
+`fetchRequests` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  16 |
+  17 |     useEffect(() => {
+> 18 |         fetchRequests();
+     |         ^^^^^^^^^^^^^ `fetchRequests` accessed before it is declared
+  19 |     }, []);
+  20 |
+  21 |     const fetchRequests = async () => {
+
+  19 |     }, []);
+  20 |
+> 21 |     const fetchRequests = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |         try {
+     | ^^^^^^^^^^^^^
+> 23 |             const res = await api.get('/theatre-owner-request?status=PENDING');
+     | ^^^^^^^^^^^^^
+> 24 |             setRequests(res.data.requests);
+     | ^^^^^^^^^^^^^
+> 25 |             setLoading(false);
+     | ^^^^^^^^^^^^^
+> 26 |         } catch (err) {
+     | ^^^^^^^^^^^^^
+> 27 |             setError('Failed to load requests');
+     | ^^^^^^^^^^^^^
+> 28 |             setLoading(false);
+     | ^^^^^^^^^^^^^
+> 29 |         }
+     | ^^^^^^^^^^^^^
+> 30 |     };
+     | ^^^^^^^ `fetchRequests` is declared here
+  31 |
+  32 |     const handleApproveClick = (request) => {
+  33 |         setSelectedRequest(request);  react-hooks/immutability
+  26:18  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+  42:11  error  'handleApprove' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\admin\AdminSecuritySettings.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\admin\AdminSettings.jsx
+  34:18  error  'err' is defined but never used  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\pages\admin\AdminUsers.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\pick-my-show\pick-my-show-frontend\src\services\api.js
+  28:18  error  'e' is defined but never used  no-unused-vars
+
+Γ£û 178 problems (163 errors, 15 warnings)
+
